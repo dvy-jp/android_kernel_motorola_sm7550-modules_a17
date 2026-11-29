@@ -572,7 +572,8 @@ static void dsi_pll_enable_pll_bias(struct dsi_pll_resource *rsc)
 {
 	u32 data = DSI_PLL_REG_R(rsc->phy_base, PHY_CMN_CTRL_0);
 
-	DSI_PLL_REG_W(rsc->phy_base, PHY_CMN_CTRL_0, data | BIT(5));
+	/* Re-enable the PHY digital top together with PLL power after collapse. */
+	DSI_PLL_REG_W(rsc->phy_base, PHY_CMN_CTRL_0, data | BIT(6) | BIT(5));
 	DSI_PLL_REG_W(rsc->pll_base, PLL_SYSTEM_MUXES, 0xc0);
 	ndelay(250);
 }
